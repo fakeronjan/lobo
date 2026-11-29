@@ -479,7 +479,7 @@ SHORT_SEASONS = {
     2020: {
         'tag': 'COVID Wubble',
         'category': 'covid',
-        'note': "The 2020 season was shortened to 22 games and played in a single-site bubble at IMG Academy in Bradenton, FL.",
+        'note': "The 2020 season was shortened to 22 games and played in a single-site bubble at IMG Academy in Bradenton, FL",
     },
 }
 
