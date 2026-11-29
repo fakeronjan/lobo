@@ -868,6 +868,13 @@ _dm_games = _dm_games.astype({c: "float64" for c in ("home_pts", "visitor_pts", 
 _dm_all = daily_matchups.build_cached(
     _dm_seasons, _dm_games, _dm_ratings, lambda s: REGULAR_SEASON_GAMES.get(s, 44), _conf_of, _dm_cup)
 daily_matchups.add_juice(_dm_all, {s for s in _dm_seasons if s != _dm_live})
+
+# ── Rivalries tab (docs/data/rivalries/) ────────────────────────────────────
+# Every franchise pair's series, ratings and meetings (rivalries.py), built
+# from the canonical names before the era display names are added.
+import rivalries
+print("Writing rivalries/...")
+rivalries.build(_dm_all, lambda team, season: team, slug, 'WNBA')   # WNBA names don't change by era here
 os.makedirs('docs/data/daily_matchups', exist_ok=True)
 for _s, _days in _dm_all.items():
     with open(f'docs/data/daily_matchups/{_s}.json', 'w') as f:
