@@ -9,9 +9,10 @@ seasons of champion labels per phase and couldn't produce per-round odds).
 Game model (fit on 6,813 WNBA games 1997-2025, pre-game snapshot ratings,
 probit by log loss):
     P(home win) = Phi(A * (rating_home - rating_away + home_pts))
-A = 0.0654 (ratings are overconfident: realized margin ~ 0.71 x rating gap,
+A = 0.0868 (2026-12 refit for the mock-game ratings; was 0.0654 when realized margin ~ 0.71 x rating gap,
 residual SD ~12 pts). Home court shrank over time, so home_pts is by era:
-4.9 through 2011, 2.8 from 2012, 0 for the 2020 bubble.
+3.7 through 2011, 2.1 from 2012, 0 for the 2020 bubble (refit 2026-12 for the
+mock-game ratings; was 4.9 / 2.8).
 
 Output per (snapshot, team): probability of making the playoffs, reaching
 each later round, and winning the title (the Title odds column).
@@ -27,7 +28,9 @@ import pandas as pd
 from scipy.special import ndtr
 
 N_SIMS = 10_000            # every snapshot, playoffs included (fleet standard since 2026-10-02)
-A = 0.0654
+# Refit 2026-12 for the mock-game ratings (smaller rating gaps): same procedure as the original fit,
+# new value = old value x (refit on new ratings / refit on old ratings). research: goat-face-validity-2026-12/shrink
+A = 0.0868   # was 0.0654
 # Ratings aren't fixed for the rest of the season: each simulation gives
 # every team a random rating offset for the remaining games, SD =
 # DRIFT_SD0 * (share of regular season left)**DRIFT_K, fit to how far this
@@ -38,14 +41,14 @@ A = 0.0654
 # season but cost a little from 25% on, where WNBA odds were already
 # slightly underconfident; fading it faster (**1.5) keeps the early gain
 # (champion -log p 2.19 -> 2.02 at 10%) and is neutral later.
-DRIFT_SD0, DRIFT_K = 5.05, 1.5
+DRIFT_SD0, DRIFT_K = 3.73, 1.5   # 2026-12 refit (was 5.05; the 1.5 shape kept)
 # Offseason uncertainty (2026-10-17, ported from DUNCAN): ratings going into
 # a season still carry last season's games and miss roster changes. Extra
 # per-team SD of PRESEASON_SD on opening day, fading linearly to zero over
 # PRESEASON_DAYS (two weeks by Ronjan's call: LOBO's ratings window is
 # shorter than DUNCAN's, so they catch up faster), combined with the drift
 # above in quadrature.
-PRESEASON_SD, PRESEASON_DAYS = 4.0, 14
+PRESEASON_SD, PRESEASON_DAYS = 2.5, 14   # was 4.0; x opening-weeks rating error ratio for the 2026-12 ratings
 
 # New teams (2026-10-17, ported from DUNCAN): a name the ratings engine
 # hasn't seen starts from nothing, so its first games set its rating. For a
@@ -59,7 +62,7 @@ RELOCATED_FROM = {
     'Tulsa Shock': 'Detroit Shock', 'Dallas Wings': 'Tulsa Shock',
     'Las Vegas Aces': 'San Antonio Silver Stars',
 }
-EXPANSION_PRIOR = -5.5
+EXPANSION_PRIOR = -4.3   # 2026-12 refit (was -5.5)
 NEW_TEAM_GAMES = 16
 
 
@@ -122,7 +125,7 @@ REAL_SEEDS = ({int(k): v for k, v in _json.load(open(_SEEDS)).items()}
 def home_pts(season):
     if season == 2020:
         return 0.0
-    return 4.9 if season <= 2011 else 2.8
+    return 3.7 if season <= 2011 else 2.1   # 2026-12 refit for the mock-game ratings (was 4.9 / 2.8)
 
 
 # ── Formats ──────────────────────────────────────────────────────────────────

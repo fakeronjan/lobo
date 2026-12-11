@@ -33,8 +33,10 @@ from scipy.special import ndtr
 import playoff_sim
 
 N_SIMS = 10_000                   # fleet standard since 2026-10-02
-LINE_LAM = 0.713
-TOTAL_B = 0.689
+# Refit 2026-12 for the mock-game ratings (smaller rating gaps): same procedure as the original fit,
+# new value = old value x (refit on new ratings / refit on old ratings). research: goat-face-validity-2026-12/shrink
+LINE_LAM = 0.949   # was 0.713
+TOTAL_B = 0.925   # was 0.689
 MU_PRIOR_GAMES = 50
 
 

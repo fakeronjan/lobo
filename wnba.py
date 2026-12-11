@@ -264,6 +264,21 @@ def _apply_margin_transform(margin, transform, cap):
     raise ValueError(f"Unknown MARGIN_TRANSFORM: {transform}")
 
 
+# Mock games (2026-12, the fleet's shortened-season damping): every team-rating solve adds
+# RIDGE_LAM mock games per team against an average opponent at a 0 margin, so a team keeps about
+# E / (E + RIDGE_LAM) of its rating, E = its recency-weighted games in the window. RIDGE_LAM is 20% of a
+# median team's full regular season of evidence in this window (E_full = 15.76 weighted games): a full season
+# barely moves, a short one (or the first weeks of a season) is pulled toward average in proportion.
+RIDGE_LAM = 3.152
+
+
+def _with_mock_games(X, y, w, n_cols):
+    """Append RIDGE_LAM-weighted rows pulling the first n_cols columns (team ratings) toward 0."""
+    R = np.zeros((n_cols, X.shape[1]))
+    R[np.arange(n_cols), np.arange(n_cols)] = 1.0
+    return np.vstack([X, R]), np.concatenate([y, np.zeros(n_cols)]), np.concatenate([w, np.full(n_cols, RIDGE_LAM)])
+
+
 def _solve_wls_od(window_df, hca, weighting_mode, hca_off_share=0.5):
     """
     Solve for team OFFENSIVE + DEFENSIVE WLS ratings.
@@ -346,6 +361,8 @@ def _solve_wls_od(window_df, hca, weighting_mode, hca_off_share=0.5):
     y[-1] = 0.0
     w[-1] = 1.0e8
 
+    X, y, w = _with_mock_games(X, y, w, 2 * n_teams)
+
     sqrt_w = np.sqrt(w)
     Xw = X * sqrt_w[:, None]
     yw = y * sqrt_w
@@ -407,6 +424,8 @@ def _solve_wls(window_df, hca, weighting_mode, margin_transform, margin_cap):
     y[-1] = 0.0
     w[-1] = 1.0e8
 
+    X, y, w = _with_mock_games(X, y, w, n_teams)
+
     sqrt_w = np.sqrt(w)
     Xw = X * sqrt_w[:, None]
     yw = y * sqrt_w
@@ -418,16 +437,16 @@ def _solve_wls(window_df, hca, weighting_mode, margin_transform, margin_cap):
 
 
 def _window_for_season(season):
-    """Season-aware window size: WINDOW_MULTIPLIER × regular-season games per team."""
-    reg_games = REGULAR_SEASON_GAMES.get(int(season), 34)
-    return int(round(reg_games * WINDOW_MULTIPLIER))
+    """Fixed window (2026-12): WINDOW_MULTIPLIER x 44 games = 66 game-days in every season, like the rest
+    of the fleet (a window that shrinks with short seasons inflated tiny-sample ratings; DUNCAN's lesson).
+    The season argument stays so callers don't change."""
+    return int(round(44 * WINDOW_MULTIPLIER))
 
 
-# Smallest window across any season - floor for the loop's starting ranking_id.
-# Using the max here would skip early seasons whose total game-days never reach
-# the modern (44-game) window size (1997 has only 62 game-days vs. a 66 floor).
-# Each ranking_id is then gated by its OWN season's window_size inside the loop.
-_MIN_WINDOW = min(_window_for_season(s) for s in REGULAR_SEASON_GAMES)
+# First publishable game-day: 1997's own old window (28 games x 1.5 = 42 game-days). 1997 has only 62
+# game-days, fewer than the 66-day window, so ratings start before the window fills (Ronjan's call,
+# 2026-12-11) instead of skipping the league's first season.
+_MIN_WINDOW = int(round(REGULAR_SEASON_GAMES[MIN_SEASON] * WINDOW_MULTIPLIER))
 
 
 def compute_ratings(master_df, existing_ratings_df):
@@ -472,10 +491,9 @@ def compute_ratings(master_df, existing_ratings_df):
             season_for_window = rid_to_season[max(prior_ids)] if prior_ids else MIN_SEASON
         window_size = _window_for_season(season_for_window)
 
-        # Don't publish until this season's window can be filled. Each season's
-        # window is sized to its game count, so the earliest publishable game-day
-        # is the one where the lookback reaches a full window of games.
-        if i < window_size:
+        # Publish from game-day _MIN_WINDOW on (see above): 1997 starts before
+        # the 66-day window fills; every later season has a full window.
+        if i < _MIN_WINDOW:
             continue
 
         window = master_df[
