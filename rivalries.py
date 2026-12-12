@@ -24,12 +24,10 @@ season, about double the NFL's division rivals.
 
 Ratings, as of season S, each put on 0-100 among the pairs active in the last
 30 seasons (weakest 0, median 50, strongest 100, linear between):
-  Zeitgeist  recent meetings fading by half every Z_HALF_LIFE seasons: each
-             regular-season game Z_BASE plus its high-Juice share; each playoff
-             series Z_PLAYOFF, plus Z_BIG for the Conference Finals and Finals,
-             plus its best game's high-Juice share. No evenness factor.
-  Legacy     the whole series through S: (2 ln(1 + games) + playoff series +
-             2 * Conference Finals and Finals) * sqrt(balance).
+  Zeitgeist  recent seasons: each season's meeting events (one for the regular season, one per postseason
+             matchup, one for a conference championship) at their weight, with their Juice, fading by half
+             every Z_HALF_LIFE seasons (see the fleet ruleset below).
+  Legacy     the whole series: 2 ln(1 + the sum of its events' weight x Quality / 50).
   Rivalry Score  BLEND_Z * Zeitgeist + (1 - BLEND_Z) * Legacy, rescaled the same way.
 Quality / Stakes / Juice averages use 30-season linear weights blended with
 SHRINK_K average games; the 80+ columns count window games at 80 or more.
@@ -224,6 +222,47 @@ def _series(ms):
     return out
 
 
+# ── Fleet ruleset (Ronjan, 12/2026; research: power-rankings-research/rivalry-canvass-2026-12) ───────────
+# The same rules on every site. A pair's regular-season meetings in a season are one event (its best game);
+# each postseason matchup (a series or a single game) is one event at its round's weight; a conference
+# championship is its own event at regular-season weight. Weights: 1 regular season, 3 playoff round,
+# TITLE_W national semifinal or final. An event's Legacy value is its weight x its best game's Quality / 50
+# (no Quality yet = 50); its Zeitgeist value is its weight x (F_BASE + F_JUICE x the best game's high-Juice
+# share). Legacy = 2 ln(1 + the sum of the pair's event values through S); Zeitgeist = the event values
+# fading by half every Z_HALF_LIFE seasons. No balance factor: Quality already says how competitive the
+# games were.
+TITLE_W = 8
+F_BASE, F_JUICE = 0.125, 1.0
+
+
+def _fleet_scores(ms, S):
+    """(Legacy raw, Zeitgeist raw) for one pair's meetings through season S."""
+    by = {}
+    for x in ms:
+        by.setdefault(x['season'], []).append(x)
+    leg = zt = 0.0
+    for season, xs in by.items():
+        ev = {}
+        for x in xs:
+            w, k = _level(x)
+            ev.setdefault(k, (w, []))[1].append(x)
+        leg += sum(w * max(((x['quality'] if x.get('quality') is not None else 50) / 50) for x in g) for w, g in ev.values())
+        d = 0.5 ** ((S - season) / Z_HALF_LIFE)
+        if d >= Z_FLOOR:
+            zt += d * sum(w * max(F_BASE + F_JUICE * (max(0.0, (x['juice'] - 50) / 50) if x.get('juice') is not None else 0.0) for x in g)
+                          for w, g in ev.values())
+    return 2 * math.log1p(leg), zt
+
+
+def _level(x):
+    """(weight, event): first and second rounds 3; semifinals, conference finals and Finals TITLE_W; the
+    Commissioner's Cup final counts as a regular-season meeting."""
+    rd = x.get('round')
+    if x.get('cup_final') or not rd:
+        return 1, 'reg'
+    return (TITLE_W if rd in ('Semi', 'Conf Final', 'Final') else 3), ('po', rd)
+
+
 def _season_table(meetings, S, display_name, first_season):
     lo = S - WINDOW + 1
     pool = {k: [] for k in ('quality', 'stakes', 'juice')}
@@ -253,24 +292,7 @@ def _season_table(meetings, S, display_name, first_season):
         r['active'] = G > 0
         sr = _series(ms)
         big = sum(1 for (s, rd) in sr if rd in CFG['big'])
-        r['_leg'] = (2 * math.log1p(r['games']) + len(sr) + 2 * big) * math.sqrt(r['balance'])
-        zt = 0.0
-        for x in ms:
-            if x.get('round'):
-                continue
-            w = 0.5 ** ((S - x['season']) / Z_HALF_LIFE)
-            if w < Z_FLOOR:
-                continue
-            jz = max(0.0, (x['juice'] - 50) / 50) if x.get('juice') is not None else 0.0
-            zt += w * (CFG['base'] + CFG['juice'] * jz)
-        for (s, rd), games in sr.items():
-            w = 0.5 ** ((S - s) / Z_HALF_LIFE)
-            if w < Z_FLOOR:
-                continue
-            js = [x['juice'] for x in games if x.get('juice') is not None]
-            jz = max(0.0, (max(js) - 50) / 50) if js else 0.0
-            zt += w * (Z_PLAYOFF + Z_BIG * (rd in CFG['big']) + Z_JUICE_SERIES * jz)
-        r['_zeit'] = zt
+        r['_leg'], r['_zeit'] = _fleet_scores(ms, S)   # the fleet ruleset (below)
         r['_w'] = (wsum, wtot)
         for k in pool:
             r[f'{k}_high'] = high[k]
