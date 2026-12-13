@@ -85,7 +85,8 @@ REGULAR_SEASON_GAMES = {
 # runner-up badge (derived from the game result in assemble_final - no separate
 # honors lookup). Each final comes from ESPN, which labels the game
 # (cup_finals.py, kept in cup_finals.json); ESPN's home team is the designated
-# host (takes HCA). Filled in at the start of each run.
+# host (takes HCA), except at a neutral site (the 2021 final, in Phoenix).
+# Filled in at the start of each run.
 CUP_FINALS = {}
 
 
@@ -106,9 +107,10 @@ def cup_finals_df(df):
         if ((df['date_game'] == d) & df['home_team_name'].isin([h, a]) & df['visitor_team_name'].isin([h, a])).any():
             continue
         rows.append({'season': season, 'date_game': d, 'visitor_team_name': a, 'visitor_pts': g['away_pts'],
-                     'home_team_name': h, 'home_pts': g['home_pts'], 'is_cup_final': 1})
+                     'home_team_name': h, 'home_pts': g['home_pts'], 'is_cup_final': 1,
+                     'is_neutral': int(bool(g.get('neutral')))})
     return pd.DataFrame(rows, columns=['season', 'date_game', 'visitor_team_name', 'visitor_pts',
-                                       'home_team_name', 'home_pts', 'is_cup_final'])
+                                       'home_team_name', 'home_pts', 'is_cup_final', 'is_neutral'])
 
 # =========================================================
 # SCRAPING
@@ -202,6 +204,7 @@ def prepare_game_data(raw_df):
     # Date parsing
     df['date_game'] = pd.to_datetime(df['date_game'], format='%a, %b %d, %Y')
     df['is_cup_final'] = 0
+    df['is_neutral'] = 0   # basketball-reference gives no WNBA sites; a Cup final carries ESPN's flag
 
     # Add Commissioner's Cup finals (absent from the bball-ref scrape).
     # They ride through the same margin/win/id derivation below; is_cup_final
@@ -281,6 +284,12 @@ def _with_mock_games(X, y, w, n_cols):
     return np.vstack([X, R]), np.concatenate([y, np.zeros(n_cols)]), np.concatenate([w, np.full(n_cols, RIDGE_LAM)])
 
 
+def _neutral_mask(df):
+    if 'is_neutral' not in df.columns:
+        return np.zeros(len(df), dtype=bool)
+    return df['is_neutral'].fillna(0).to_numpy().astype(bool)
+
+
 def _solve_wls_od(window_df, hca, weighting_mode, hca_off_share=0.5):
     """
     Solve for team OFFENSIVE + DEFENSIVE WLS ratings.
@@ -320,6 +329,8 @@ def _solve_wls_od(window_df, hca, weighting_mode, hca_off_share=0.5):
     home_names    = window_df["home_team_name"].to_numpy()
     visitor_names = window_df["visitor_team_name"].to_numpy()
 
+    hca_g = np.where(_neutral_mask(window_df), 0.0, hca)   # neutral site: no home edge
+
     mu = (home_pts.sum() + visitor_pts.sum()) / (2 * n_games)
     h_off_share = float(hca_off_share)
     h_def_share = 1.0 - h_off_share
@@ -335,11 +346,11 @@ def _solve_wls_od(window_df, hca, weighting_mode, hca_off_share=0.5):
         # home_O - visitor_D = home_pts - mu - hca*h_off_share
         X[2*i,     h_idx]            = 1.0
         X[2*i,     n_teams + v_idx]  = -1.0
-        y_home = home_pts[i] - mu - hca * h_off_share
+        y_home = home_pts[i] - mu - hca_g[i] * h_off_share
         # visitor_O - home_D = visitor_pts - mu + hca*h_def_share
         X[2*i + 1, v_idx]            = 1.0
         X[2*i + 1, n_teams + h_idx]  = -1.0
-        y_vis  = visitor_pts[i] - mu + hca * h_def_share
+        y_vis  = visitor_pts[i] - mu + hca_g[i] * h_def_share
 
         if weighting_mode == "wls":
             y[2*i]     = y_home
@@ -405,7 +416,7 @@ def _solve_wls(window_df, hca, weighting_mode, margin_transform, margin_cap):
     home_names = window_df["home_team_name"].to_numpy()
     visitor_names = window_df["visitor_team_name"].to_numpy()
 
-    raw_margin = home_pts - visitor_pts - hca
+    raw_margin = home_pts - visitor_pts - np.where(_neutral_mask(window_df), 0.0, hca)
     transformed = _apply_margin_transform(raw_margin, margin_transform, margin_cap)
 
     for i in range(n_games):
