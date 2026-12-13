@@ -8,6 +8,8 @@ import numpy as np
 from datetime import datetime, date
 from urllib.error import HTTPError
 
+import cup_finals
+
 # =========================================================
 # CONFIGURATION
 # =========================================================
@@ -77,36 +79,36 @@ REGULAR_SEASON_GAMES = {
 
 # WNBA Commissioner's Cup championship games. basketball-reference does NOT
 # include the Cup final in our scraped data (it's treated as an exhibition),
-# so we inject it here by hand as a real game row. Like the NBA Cup on DUNCAN,
-# the Cup final is a genuine on-court result that COUNTS for the ratings
-# (signal) but is EXCLUDED from regular-season W-L standings. It also feeds
-# the Cup champion / runner-up badge (derived from the game result in
-# assemble_final - no separate honors lookup). Add a new row each year; the
-# Cup final happens mid-summer. home_team is the designated host (takes HCA).
-# (season, date 'YYYY-MM-DD', home_team, home_pts, visitor_team, visitor_pts)
-WNBA_CUP_FINALS = [
-    (2021, '2021-08-12', 'Seattle Storm',    79, 'Connecticut Sun',  57),
-    (2022, '2022-07-26', 'Chicago Sky',      83, 'Las Vegas Aces',   93),
-    (2023, '2023-08-15', 'Las Vegas Aces',   63, 'New York Liberty', 82),
-    (2024, '2024-06-25', 'New York Liberty', 89, 'Minnesota Lynx',   94),
-    (2025, '2025-07-01', 'Minnesota Lynx',   59, 'Indiana Fever',    74),
-    (2026, '2026-06-30', 'New York Liberty', 93, 'Las Vegas Aces',   85),
-]
+# so it's added as a real game row. Like the NBA Cup on DUNCAN, the Cup final
+# is a genuine on-court result that COUNTS for the ratings (signal) but is
+# EXCLUDED from regular-season W-L standings. It also feeds the Cup champion /
+# runner-up badge (derived from the game result in assemble_final - no separate
+# honors lookup). Each final comes from ESPN, which labels the game
+# (cup_finals.py, kept in cup_finals.json); ESPN's home team is the designated
+# host (takes HCA). Filled in at the start of each run.
+CUP_FINALS = {}
 
 
-def cup_finals_df():
-    """Commissioner's Cup finals as game rows (see WNBA_CUP_FINALS), marked
-    is_cup_final=1 so downstream code can include them in ratings but exclude
-    them from standings / records / bracket detection."""
-    return pd.DataFrame([{
-        'season':            season,
-        'date_game':         pd.Timestamp(game_date),
-        'visitor_team_name': visitor_team,
-        'visitor_pts':       visitor_pts,
-        'home_team_name':    home_team,
-        'home_pts':          home_pts,
-        'is_cup_final':      1,
-    } for (season, game_date, home_team, home_pts, visitor_team, visitor_pts) in WNBA_CUP_FINALS])
+def cup_finals_df(df):
+    """Commissioner's Cup finals as game rows (CUP_FINALS), marked is_cup_final=1
+    so downstream code can include them in ratings but exclude them from
+    standings / records / bracket detection. A final the scrape already has
+    (same day, same teams) isn't added again."""
+    rows = []
+    for y, g in CUP_FINALS.items():
+        if not g:
+            continue
+        season = int(y)
+        here = df['season'] == season
+        known = set(df.loc[here, 'home_team_name']) | set(df.loc[here, 'visitor_team_name'])
+        h, a = cup_finals.canon(g['home'], known), cup_finals.canon(g['away'], known)
+        d = pd.Timestamp(g['date'])
+        if ((df['date_game'] == d) & df['home_team_name'].isin([h, a]) & df['visitor_team_name'].isin([h, a])).any():
+            continue
+        rows.append({'season': season, 'date_game': d, 'visitor_team_name': a, 'visitor_pts': g['away_pts'],
+                     'home_team_name': h, 'home_pts': g['home_pts'], 'is_cup_final': 1})
+    return pd.DataFrame(rows, columns=['season', 'date_game', 'visitor_team_name', 'visitor_pts',
+                                       'home_team_name', 'home_pts', 'is_cup_final'])
 
 # =========================================================
 # SCRAPING
@@ -201,11 +203,11 @@ def prepare_game_data(raw_df):
     df['date_game'] = pd.to_datetime(df['date_game'], format='%a, %b %d, %Y')
     df['is_cup_final'] = 0
 
-    # Inject Commissioner's Cup finals (absent from the bball-ref scrape).
+    # Add Commissioner's Cup finals (absent from the bball-ref scrape).
     # They ride through the same margin/win/id derivation below; is_cup_final
     # keeps them out of standings/records/brackets while the ratings solver
     # still sees them. Re-injected fresh each run, so no dup accumulates.
-    df = pd.concat([df, cup_finals_df()], ignore_index=True)
+    df = pd.concat([df, cup_finals_df(df)], ignore_index=True)
 
     # Margin of victory (raw points). HCA and the margin transform are
     # applied inside the solver, not here, so downstream consumers see
@@ -922,15 +924,24 @@ if __name__ == "__main__":
     existing_games = pd.read_csv("loaded_wnba_games.csv")
     raw_df = scrape_games(MIN_SEASON, max_season, existing_games)
 
-    # 2. Prepare game data
+    # 2. Prepare game data (Commissioner's Cup finals first: cup_finals.py finds each from ESPN's label)
+    cups, new_cups = cup_finals.update('wnba')
+    CUP_FINALS.update(cups)
     master_df = prepare_game_data(raw_df)
+    # A newly found final adds a game day (renumbering the days after it) and changes its teams'
+    # records: every cached day from it on is recomputed (ratings and standings)
+    redo_from = min((cups[str(y)]['date'] for y in new_cups), default=None)
 
     # 3. Ratings
     existing_ratings = pd.read_csv("wnba_ratings.csv")
+    if redo_from and len(existing_ratings):
+        existing_ratings = existing_ratings[existing_ratings['ranking_date'].astype(str) < redo_from]
     ratings_df = compute_ratings(master_df, existing_ratings)
 
     # 4. Standings
     existing_standings = pd.read_csv("daily_standings.csv")
+    if redo_from and len(existing_standings):
+        existing_standings = existing_standings[existing_standings['ranking_date'].astype(str) < redo_from]
     standings_df = compute_standings(master_df, existing_standings)
 
     # 5. Final merge

@@ -72,7 +72,7 @@ jobs:
         run: |
           git config user.name  "LOBO Bot"
           git config user.email "lobo-bot@users.noreply.github.com"
-          git add loaded_wnba_games.csv all_wnba_games.csv wnba_ratings.csv daily_standings.csv wnba_ratings_with_standings.csv wnba_playoff_seeds.json docs/data/
+          git add cup_finals.json loaded_wnba_games.csv all_wnba_games.csv wnba_ratings.csv daily_standings.csv wnba_ratings_with_standings.csv wnba_playoff_seeds.json docs/data/
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else

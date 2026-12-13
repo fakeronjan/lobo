@@ -1,0 +1,56 @@
+{
+ "2021": {
+  "date": "2021-08-12",
+  "home": "Seattle Storm",
+  "home_pts": 79,
+  "away": "Connecticut Sun",
+  "away_pts": 57,
+  "venue": "Mortgage Matchup Center",
+  "neutral": true
+ },
+ "2022": {
+  "date": "2022-07-26",
+  "home": "Chicago Sky",
+  "home_pts": 83,
+  "away": "Las Vegas Aces",
+  "away_pts": 93,
+  "venue": "Wintrust Arena",
+  "neutral": false
+ },
+ "2023": {
+  "date": "2023-08-15",
+  "home": "Las Vegas Aces",
+  "home_pts": 63,
+  "away": "New York Liberty",
+  "away_pts": 82,
+  "venue": "Michelob ULTRA Arena",
+  "neutral": false
+ },
+ "2024": {
+  "date": "2024-06-25",
+  "home": "New York Liberty",
+  "home_pts": 89,
+  "away": "Minnesota Lynx",
+  "away_pts": 94,
+  "venue": "UBS Arena",
+  "neutral": false
+ },
+ "2025": {
+  "date": "2025-07-01",
+  "home": "Minnesota Lynx",
+  "home_pts": 59,
+  "away": "Indiana Fever",
+  "away_pts": 74,
+  "venue": "Target Center",
+  "neutral": false
+ },
+ "2026": {
+  "date": "2026-06-30",
+  "home": "New York Liberty",
+  "home_pts": 93,
+  "away": "Las Vegas Aces",
+  "away_pts": 85,
+  "venue": "Barclays Center",
+  "neutral": false
+ }
+}
