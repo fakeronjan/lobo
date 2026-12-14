@@ -1,0 +1,89 @@
+{
+ "games": [
+  [
+   "2021-08-12",
+   "Seattle Storm",
+   "Connecticut Sun"
+  ],
+  [
+   "2025-08-15",
+   "Atlanta Dream",
+   "Seattle Storm"
+  ]
+ ],
+ "home_state": {
+  "San Antonio Silver Stars": {
+   "TX": 17
+  },
+  "Atlanta Dream": {
+   "GA": 253,
+   "FL": 11
+  },
+  "Connecticut Sun": {
+   "CT": 256,
+   "FL": 13,
+   "MA": 3
+  },
+  "Los Angeles Sparks": {
+   "CA": 250,
+   "FL": 12
+  },
+  "Tulsa Shock": {
+   "OK": 52
+  },
+  "Phoenix Mercury": {
+   "AZ": 263,
+   "FL": 12
+  },
+  "Indiana Fever": {
+   "IN": 251,
+   "FL": 11
+  },
+  "New York Liberty": {
+   "NJ": 17,
+   "NY": 245,
+   "FL": 11
+  },
+  "Chicago Sky": {
+   "IL": 258,
+   "FL": 12
+  },
+  "Minnesota Lynx": {
+   "MN": 273,
+   "FL": 13
+  },
+  "Washington Mystics": {
+   "DC": 246,
+   "VA": 3,
+   "FL": 11,
+   "MD": 2
+  },
+  "Seattle Storm": {
+   "WA": 250,
+   "FL": 14
+  },
+  "San Antonio Stars": {
+   "TX": 69
+  },
+  "Dallas Wings": {
+   "TX": 191,
+   "FL": 11
+  },
+  "Las Vegas Aces": {
+   "NV": 185,
+   "FL": 16
+  },
+  "Golden State Valkyries": {
+   "CA": 53
+  },
+  "Toronto Tempo": {
+   "ON": 18,
+   "PQ": 2,
+   "BC": 2
+  },
+  "Portland Fire": {
+   "OR": 22
+  }
+ },
+ "scanned_through": "2026-12-13"
+}

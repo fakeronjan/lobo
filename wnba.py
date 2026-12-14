@@ -9,6 +9,7 @@ from datetime import datetime, date
 from urllib.error import HTTPError
 
 import cup_finals
+import neutral_sites
 
 # =========================================================
 # CONFIGURATION
@@ -88,6 +89,22 @@ REGULAR_SEASON_GAMES = {
 # host (takes HCA), except at a neutral site (the 2021 final, in Phoenix).
 # Filled in at the start of each run.
 CUP_FINALS = {}
+
+# Neutral-site games (neutral_sites.py: ESPN's flag outside the home team's state, and the 2020 bubble);
+# ESPN's names, filled in at the start of each run
+NEUTRAL_GAMES = set()
+
+
+def neutral_flags(df):
+    """1 for a neutral-site game: one in NEUTRAL_GAMES (same day, same home and away team), or any 2020 game."""
+    out = (df['season'] == neutral_sites.BUBBLE_SEASON).astype(int)
+    for date, home, away in NEUTRAL_GAMES:
+        d = pd.Timestamp(date)
+        here = df['season'] == d.year
+        known = set(df.loc[here, 'home_team_name']) | set(df.loc[here, 'visitor_team_name'])
+        h, a = cup_finals.canon(home, known), cup_finals.canon(away, known)
+        out[(df['date_game'] == d) & (df['home_team_name'] == h) & (df['visitor_team_name'] == a)] = 1
+    return out
 
 
 def cup_finals_df(df):
@@ -204,7 +221,7 @@ def prepare_game_data(raw_df):
     # Date parsing
     df['date_game'] = pd.to_datetime(df['date_game'], format='%a, %b %d, %Y')
     df['is_cup_final'] = 0
-    df['is_neutral'] = 0   # basketball-reference gives no WNBA sites; a Cup final carries ESPN's flag
+    df['is_neutral'] = neutral_flags(df)   # basketball-reference gives no WNBA sites (neutral_sites.py)
 
     # Add Commissioner's Cup finals (absent from the bball-ref scrape).
     # They ride through the same margin/win/id derivation below; is_cup_final
@@ -938,6 +955,7 @@ if __name__ == "__main__":
     # 2. Prepare game data (Commissioner's Cup finals first: cup_finals.py finds each from ESPN's label)
     cups, new_cups = cup_finals.update('wnba')
     CUP_FINALS.update(cups)
+    NEUTRAL_GAMES.update(neutral_sites.update())
     master_df = prepare_game_data(raw_df)
     # A newly found final adds a game day (renumbering the days after it) and changes its teams'
     # records: every cached day from it on is recomputed (ratings and standings)
