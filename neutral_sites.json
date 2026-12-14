@@ -1,6 +1,741 @@
 {
  "games": [
   [
+   "2020-07-25",
+   "New York Liberty",
+   "Seattle Storm"
+  ],
+  [
+   "2020-07-25",
+   "Phoenix Mercury",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-07-25",
+   "Washington Mystics",
+   "Indiana Fever"
+  ],
+  [
+   "2020-07-26",
+   "Atlanta Dream",
+   "Dallas Wings"
+  ],
+  [
+   "2020-07-26",
+   "Las Vegas Aces",
+   "Chicago Sky"
+  ],
+  [
+   "2020-07-26",
+   "Minnesota Lynx",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-07-28",
+   "Chicago Sky",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-07-28",
+   "Connecticut Sun",
+   "Washington Mystics"
+  ],
+  [
+   "2020-07-28",
+   "Seattle Storm",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-07-29",
+   "Dallas Wings",
+   "New York Liberty"
+  ],
+  [
+   "2020-07-29",
+   "Indiana Fever",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-07-29",
+   "Las Vegas Aces",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-07-30",
+   "Los Angeles Sparks",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-07-30",
+   "Minnesota Lynx",
+   "Chicago Sky"
+  ],
+  [
+   "2020-07-30",
+   "Washington Mystics",
+   "Seattle Storm"
+  ],
+  [
+   "2020-07-31",
+   "Atlanta Dream",
+   "New York Liberty"
+  ],
+  [
+   "2020-07-31",
+   "Dallas Wings",
+   "Indiana Fever"
+  ],
+  [
+   "2020-07-31",
+   "Phoenix Mercury",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-08-01",
+   "Chicago Sky",
+   "Washington Mystics"
+  ],
+  [
+   "2020-08-01",
+   "Connecticut Sun",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-08-01",
+   "Seattle Storm",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-08-02",
+   "Indiana Fever",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-08-02",
+   "Las Vegas Aces",
+   "Dallas Wings"
+  ],
+  [
+   "2020-08-02",
+   "New York Liberty",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-08-04",
+   "Atlanta Dream",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-08-04",
+   "Chicago Sky",
+   "Dallas Wings"
+  ],
+  [
+   "2020-08-04",
+   "Seattle Storm",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-08-05",
+   "Los Angeles Sparks",
+   "Indiana Fever"
+  ],
+  [
+   "2020-08-05",
+   "New York Liberty",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-08-05",
+   "Washington Mystics",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-08-06",
+   "Atlanta Dream",
+   "Seattle Storm"
+  ],
+  [
+   "2020-08-06",
+   "Dallas Wings",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-08-06",
+   "Phoenix Mercury",
+   "Chicago Sky"
+  ],
+  [
+   "2020-08-07",
+   "Las Vegas Aces",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-08-07",
+   "Minnesota Lynx",
+   "Indiana Fever"
+  ],
+  [
+   "2020-08-07",
+   "Washington Mystics",
+   "New York Liberty"
+  ],
+  [
+   "2020-08-08",
+   "Connecticut Sun",
+   "Chicago Sky"
+  ],
+  [
+   "2020-08-08",
+   "Dallas Wings",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-08-08",
+   "Seattle Storm",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-08-09",
+   "Indiana Fever",
+   "Washington Mystics"
+  ],
+  [
+   "2020-08-09",
+   "Los Angeles Sparks",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-08-09",
+   "New York Liberty",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-08-10",
+   "Atlanta Dream",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-08-10",
+   "Dallas Wings",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-08-10",
+   "Seattle Storm",
+   "Chicago Sky"
+  ],
+  [
+   "2020-08-11",
+   "Indiana Fever",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-08-11",
+   "Los Angeles Sparks",
+   "New York Liberty"
+  ],
+  [
+   "2020-08-11",
+   "Minnesota Lynx",
+   "Washington Mystics"
+  ],
+  [
+   "2020-08-12",
+   "Chicago Sky",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-08-12",
+   "Connecticut Sun",
+   "Dallas Wings"
+  ],
+  [
+   "2020-08-12",
+   "Seattle Storm",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-08-13",
+   "Las Vegas Aces",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-08-13",
+   "New York Liberty",
+   "Indiana Fever"
+  ],
+  [
+   "2020-08-13",
+   "Washington Mystics",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-08-14",
+   "Chicago Sky",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-08-14",
+   "Dallas Wings",
+   "Seattle Storm"
+  ],
+  [
+   "2020-08-14",
+   "Phoenix Mercury",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-08-15",
+   "Indiana Fever",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-08-15",
+   "Las Vegas Aces",
+   "Washington Mystics"
+  ],
+  [
+   "2020-08-15",
+   "Minnesota Lynx",
+   "New York Liberty"
+  ],
+  [
+   "2020-08-16",
+   "Atlanta Dream",
+   "Chicago Sky"
+  ],
+  [
+   "2020-08-16",
+   "Connecticut Sun",
+   "Seattle Storm"
+  ],
+  [
+   "2020-08-16",
+   "Phoenix Mercury",
+   "Dallas Wings"
+  ],
+  [
+   "2020-08-18",
+   "Chicago Sky",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-08-18",
+   "Connecticut Sun",
+   "Indiana Fever"
+  ],
+  [
+   "2020-08-18",
+   "Seattle Storm",
+   "New York Liberty"
+  ],
+  [
+   "2020-08-19",
+   "Los Angeles Sparks",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-08-19",
+   "Minnesota Lynx",
+   "Dallas Wings"
+  ],
+  [
+   "2020-08-19",
+   "Washington Mystics",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-08-20",
+   "Indiana Fever",
+   "Seattle Storm"
+  ],
+  [
+   "2020-08-20",
+   "Las Vegas Aces",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-08-20",
+   "New York Liberty",
+   "Chicago Sky"
+  ],
+  [
+   "2020-08-21",
+   "Atlanta Dream",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-08-21",
+   "Dallas Wings",
+   "Washington Mystics"
+  ],
+  [
+   "2020-08-21",
+   "Phoenix Mercury",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-08-22",
+   "Chicago Sky",
+   "Indiana Fever"
+  ],
+  [
+   "2020-08-22",
+   "Connecticut Sun",
+   "New York Liberty"
+  ],
+  [
+   "2020-08-22",
+   "Las Vegas Aces",
+   "Seattle Storm"
+  ],
+  [
+   "2020-08-23",
+   "Los Angeles Sparks",
+   "Dallas Wings"
+  ],
+  [
+   "2020-08-23",
+   "Minnesota Lynx",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-08-23",
+   "Washington Mystics",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-08-25",
+   "Chicago Sky",
+   "New York Liberty"
+  ],
+  [
+   "2020-08-25",
+   "Dallas Wings",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-08-25",
+   "Seattle Storm",
+   "Indiana Fever"
+  ],
+  [
+   "2020-08-28",
+   "Atlanta Dream",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-08-28",
+   "Connecticut Sun",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-08-28",
+   "Phoenix Mercury",
+   "Washington Mystics"
+  ],
+  [
+   "2020-08-29",
+   "Chicago Sky",
+   "Seattle Storm"
+  ],
+  [
+   "2020-08-29",
+   "Indiana Fever",
+   "Dallas Wings"
+  ],
+  [
+   "2020-08-29",
+   "Las Vegas Aces",
+   "New York Liberty"
+  ],
+  [
+   "2020-08-30",
+   "Los Angeles Sparks",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-08-30",
+   "Minnesota Lynx",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-08-30",
+   "Washington Mystics",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-08-31",
+   "Indiana Fever",
+   "Chicago Sky"
+  ],
+  [
+   "2020-08-31",
+   "Minnesota Lynx",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-09-01",
+   "Atlanta Dream",
+   "Indiana Fever"
+  ],
+  [
+   "2020-09-01",
+   "Las Vegas Aces",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-09-01",
+   "New York Liberty",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-09-02",
+   "Chicago Sky",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-09-02",
+   "Dallas Wings",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-09-02",
+   "Seattle Storm",
+   "Washington Mystics"
+  ],
+  [
+   "2020-09-03",
+   "Connecticut Sun",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-09-03",
+   "New York Liberty",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-09-03",
+   "Phoenix Mercury",
+   "Indiana Fever"
+  ],
+  [
+   "2020-09-04",
+   "Dallas Wings",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-09-04",
+   "Los Angeles Sparks",
+   "Seattle Storm"
+  ],
+  [
+   "2020-09-04",
+   "Washington Mystics",
+   "Chicago Sky"
+  ],
+  [
+   "2020-09-05",
+   "Atlanta Dream",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-09-05",
+   "Indiana Fever",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-09-05",
+   "Phoenix Mercury",
+   "New York Liberty"
+  ],
+  [
+   "2020-09-06",
+   "Los Angeles Sparks",
+   "Chicago Sky"
+  ],
+  [
+   "2020-09-06",
+   "Minnesota Lynx",
+   "Seattle Storm"
+  ],
+  [
+   "2020-09-06",
+   "Washington Mystics",
+   "Dallas Wings"
+  ],
+  [
+   "2020-09-07",
+   "Phoenix Mercury",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-09-08",
+   "Las Vegas Aces",
+   "Indiana Fever"
+  ],
+  [
+   "2020-09-08",
+   "New York Liberty",
+   "Los Angeles Sparks"
+  ],
+  [
+   "2020-09-08",
+   "Washington Mystics",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-09-09",
+   "Chicago Sky",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-09-09",
+   "Connecticut Sun",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-09-09",
+   "Seattle Storm",
+   "Dallas Wings"
+  ],
+  [
+   "2020-09-10",
+   "Indiana Fever",
+   "New York Liberty"
+  ],
+  [
+   "2020-09-10",
+   "Los Angeles Sparks",
+   "Washington Mystics"
+  ],
+  [
+   "2020-09-10",
+   "Minnesota Lynx",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-09-11",
+   "Connecticut Sun",
+   "Atlanta Dream"
+  ],
+  [
+   "2020-09-11",
+   "Dallas Wings",
+   "Chicago Sky"
+  ],
+  [
+   "2020-09-11",
+   "Phoenix Mercury",
+   "Seattle Storm"
+  ],
+  [
+   "2020-09-12",
+   "Indiana Fever",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-09-12",
+   "Los Angeles Sparks",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-09-12",
+   "New York Liberty",
+   "Washington Mystics"
+  ],
+  [
+   "2020-09-13",
+   "Atlanta Dream",
+   "Washington Mystics"
+  ],
+  [
+   "2020-09-13",
+   "New York Liberty",
+   "Dallas Wings"
+  ],
+  [
+   "2020-09-13",
+   "Seattle Storm",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-09-15",
+   "Chicago Sky",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-09-15",
+   "Phoenix Mercury",
+   "Washington Mystics"
+  ],
+  [
+   "2020-09-17",
+   "Los Angeles Sparks",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-09-17",
+   "Minnesota Lynx",
+   "Phoenix Mercury"
+  ],
+  [
+   "2020-09-20",
+   "Las Vegas Aces",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-09-22",
+   "Las Vegas Aces",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-09-22",
+   "Seattle Storm",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-09-24",
+   "Connecticut Sun",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-09-24",
+   "Seattle Storm",
+   "Minnesota Lynx"
+  ],
+  [
+   "2020-09-27",
+   "Connecticut Sun",
+   "Las Vegas Aces"
+  ],
+  [
+   "2020-09-27",
+   "Minnesota Lynx",
+   "Seattle Storm"
+  ],
+  [
+   "2020-09-29",
+   "Las Vegas Aces",
+   "Connecticut Sun"
+  ],
+  [
+   "2020-10-02",
+   "Las Vegas Aces",
+   "Seattle Storm"
+  ],
+  [
+   "2020-10-04",
+   "Las Vegas Aces",
+   "Seattle Storm"
+  ],
+  [
+   "2020-10-06",
+   "Seattle Storm",
+   "Las Vegas Aces"
+  ],
+  [
    "2021-08-12",
    "Seattle Storm",
    "Connecticut Sun"
@@ -9,81 +744,191 @@
    "2025-08-15",
    "Atlanta Dream",
    "Seattle Storm"
+  ],
+  [
+   "2026-07-10",
+   "Toronto Tempo",
+   "Dallas Wings"
+  ],
+  [
+   "2026-07-12",
+   "Toronto Tempo",
+   "New York Liberty"
+  ],
+  [
+   "2026-08-21",
+   "Toronto Tempo",
+   "Portland Fire"
+  ],
+  [
+   "2026-08-23",
+   "Toronto Tempo",
+   "Las Vegas Aces"
   ]
  ],
- "home_state": {
-  "San Antonio Silver Stars": {
-   "TX": 17
-  },
-  "Atlanta Dream": {
-   "GA": 253,
-   "FL": 11
-  },
-  "Connecticut Sun": {
-   "CT": 256,
-   "FL": 13,
-   "MA": 3
+ "home_venues": {
+  "Washington Mystics": {
+   "Washington|DC": 303,
+   "Fairfax|VA": 3,
+   "Baltimore|MD": 2
   },
   "Los Angeles Sparks": {
-   "CA": 250,
-   "FL": 12
+   "Los Angeles|CA": 431,
+   "Long Beach|CA": 5
   },
-  "Tulsa Shock": {
-   "OK": 52
-  },
-  "Phoenix Mercury": {
-   "AZ": 263,
-   "FL": 12
-  },
-  "Indiana Fever": {
-   "IN": 251,
-   "FL": 11
+  "Cleveland Rockers": {
+   "Cleveland|OH": 22
   },
   "New York Liberty": {
-   "NJ": 17,
-   "NY": 245,
-   "FL": 11
-  },
-  "Chicago Sky": {
-   "IL": 258,
-   "FL": 12
+   "New York|NY": 226,
+   "Newark|NJ": 37,
+   "White Plains|NY": 31,
+   "Brooklyn|NY": 137,
+   "Elmont|NY": 1
   },
   "Minnesota Lynx": {
-   "MN": 273,
-   "FL": 13
+   "Minneapolis|MN": 433,
+   "Saint Paul|MN": 17
   },
-  "Washington Mystics": {
-   "DC": 246,
-   "VA": 3,
-   "FL": 11,
-   "MD": 2
-  },
-  "Seattle Storm": {
-   "WA": 250,
-   "FL": 14
-  },
-  "San Antonio Stars": {
-   "TX": 69
-  },
-  "Dallas Wings": {
-   "TX": 191,
-   "FL": 11
-  },
-  "Las Vegas Aces": {
-   "NV": 185,
-   "FL": 16
-  },
-  "Golden State Valkyries": {
-   "CA": 53
-  },
-  "Toronto Tempo": {
-   "ON": 18,
-   "PQ": 2,
-   "BC": 2
+  "Detroit Shock": {
+   "Auburn Hills|MI": 142
   },
   "Portland Fire": {
-   "OR": 22
+   "Portland|OR": 43
+  },
+  "Seattle Storm": {
+   "Seattle|WA": 418,
+   "Everett|WA": 23
+  },
+  "Phoenix Mercury": {
+   "Phoenix|AZ": 315,
+   "Tempe|AZ": 2
+  },
+  "Miami Sol": {
+   "Miami|FL": 22
+  },
+  "Connecticut Sun": {
+   "Uncasville|CT": 422,
+   "Boston|MA": 3,
+   "Hartford|CT": 2
+  },
+  "San Antonio Silver Stars": {
+   "San Antonio|TX": 56
+  },
+  "Indiana Fever": {
+   "Indianapolis|IN": 261
+  },
+  "Tulsa Shock": {
+   "Tulsa|OK": 71
+  },
+  "Chicago Sky": {
+   "Rosemont|IL": 96,
+   "Chicago|IL": 164
+  },
+  "Atlanta Dream": {
+   "Atlanta|GA": 144,
+   "Duluth|GA": 1,
+   "College Park|GA": 110
+  },
+  "San Antonio Stars": {
+   "San Antonio|TX": 69
+  },
+  "Dallas Wings": {
+   "Arlington|TX": 186,
+   "Dallas|TX": 5
+  },
+  "Las Vegas Aces": {
+   "Las Vegas|NV": 185
+  },
+  "Golden State Valkyries": {
+   "San Francisco|CA": 52,
+   "San Jose|CA": 1
+  },
+  "Toronto Tempo": {
+   "Toronto|ON": 18
   }
  },
- "scanned_through": "2026-12-13"
+ "coords": {
+  "Washington|DC": [
+   38.8951,
+   -77.0364
+  ],
+  "New York|NY": [
+   40.7143,
+   -74.006
+  ],
+  "Newark|NJ": [
+   40.7357,
+   -74.1724
+  ],
+  "Fairfax|VA": [
+   38.8462,
+   -77.3064
+  ],
+  "Bradenton|FL": [
+   27.4989,
+   -82.5748
+  ],
+  "Phoenix|AZ": [
+   33.4484,
+   -112.074
+  ],
+  "Minneapolis|MN": [
+   44.98,
+   -93.2638
+  ],
+  "Las Vegas|NV": [
+   36.175,
+   -115.1372
+  ],
+  "Atlanta|GA": [
+   33.749,
+   -84.388
+  ],
+  "Uncasville|CT": [
+   41.4345,
+   -72.1098
+  ],
+  "Rosemont|IL": [
+   41.9953,
+   -87.8845
+  ],
+  "Seattle|WA": [
+   47.6062,
+   -122.3321
+  ],
+  "Indianapolis|IN": [
+   39.7684,
+   -86.158
+  ],
+  "Arlington|TX": [
+   32.7357,
+   -97.1081
+  ],
+  "Los Angeles|CA": [
+   34.0522,
+   -118.2437
+  ],
+  "Boston|MA": [
+   42.3584,
+   -71.0598
+  ],
+  "Baltimore|MD": [
+   39.2904,
+   -76.6122
+  ],
+  "Vancouver|BC": [
+   49.2497,
+   -123.1193
+  ],
+  "Montreal|PQ": [
+   45.5088,
+   -73.5878
+  ],
+  "Toronto|ON": [
+   43.7064,
+   -79.3986
+  ]
+ },
+ "scanned_through": "2026-12-12"
 }
